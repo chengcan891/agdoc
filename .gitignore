@@ -1,0 +1,14 @@
+# .gitignore
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+*.iml
+
+# Temp
+*.tmp
+*.log
+~$*

@@ -1,0 +1,35 @@
+# device-common
+
+## 基本信息
+
+| 项 | 内容 |
+|----|------|
+| Gradle | `:device:device-common` |
+| 路径 | `device/device-common` |
+| 包名 | `com.sinognss.ag.device.common` |
+| 职责 | 设备层门面：连接、Hub 控制、GNSS 板卡封装、消息中心、Profile/外置电台编排 |
+
+## 关键入口
+
+| 类 | 作用 |
+|----|------|
+| `CommonDeviceService` | 总门面 |
+| `DeviceConnector` | 连接初始化 |
+| `DeviceGnssManager` | 按 AGType 选择板卡 Wrapper |
+| `DeviceProfile` | 消费 profile Feature |
+| `DeviceHubCmdServiceImpl` / `DeviceHub501CmdServiceImpl` | Hub 指令 |
+| `DeviceMessageCenter` | 设备消息 |
+| `ExternalRadioDeviceManager` | 外置电台管理 |
+
+## 依赖（device 相关）
+
+board、borad-ag502、profile(api)、radio-external、radio-data，以及 communication / message-decoder / libboarddata 等。
+
+## 在设备栈中的位置
+
+上层业务应优先依赖本模块，而不是直接依赖具体板卡实现。
+
+## 开发注意
+
+- 硬件 ID 映射等场景遵循项目 SparseArray 等约束。
+- Hub 指令结果要看封装返回值，不要假设必然成功。
