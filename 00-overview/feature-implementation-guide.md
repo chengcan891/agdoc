@@ -1,6 +1,7 @@
 # 功能实现落类指南（MVVM 可复用）
 
 > 回答两个问题：**做一个功能通常要几类？每类干什么？**  
+> **执行步骤与需求模板**见 [增功能规范](./add-feature-sop.md)。  
 > 分层原则见 [架构分层方法](./layering-method.md)。  
 > 下文类名以 AG6.0 习惯为例，套用到其他项目时可改名，**职责不要混**。
 
@@ -158,12 +159,14 @@ UI 意图
 - [ ] Fragment/Activity 使用项目基类 + ViewBinding
 - [ ] ViewModel 与界面同包；一屏一 VM
 - [ ] 列表 Adapter 使用项目基类
+- [ ] **优先复用** `common-view` 自定义控件与 `common-res` 的 style/color/drawable；弹窗 `CommonDialogUtils`；Toast `AgToastUtils`
 - [ ] 禁止 UI/VM 直接 DAO（有 Repository/门面则必须走门面）
 - [ ] 耗时操作在协程 / IO 调度
 - [ ] Service/Utils 对外方法有中文注释（作用、参数、返回值）
 - [ ] 跨页事件用生命周期感知注册；不当作状态仓库
 - [ ] 跨模块页面已注册路由
 - [ ] 未新增不必要的 Kotlin 扩展、未使用反射（除非已获确认）
+- [ ] 字符串中+英；切语言不重启 Activity（详见 [增功能规范](./add-feature-sop.md)）
 
 ### 7.3 收尾阶段
 

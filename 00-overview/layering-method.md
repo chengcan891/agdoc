@@ -3,6 +3,7 @@
 > 从 AG6.0 现行分层抽象而来，供学习与后续同类 Android 多模块项目套用。  
 > 本仓库中的「现状地图」见 [项目架构总览](./project-architecture.md)、[模块地图](./module-map.md)。  
 > 单功能如何落类见 [功能实现落类指南](./feature-implementation-guide.md)。  
+> **要动手加功能**见 [增功能规范](./add-feature-sop.md)。  
 > 本软件各主要业务域如何对照本方法阅读，见 [主要功能模块说明](./main-feature-modules.md)。
 
 ## 1. 方法目标

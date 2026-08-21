@@ -9,6 +9,7 @@
 | 你想… | 打开 |
 |-------|------|
 | **新人建立整体印象** | [00-overview 阅读路径](./00-overview/README.md) |
+| **要增加功能 / 把需求交给 AI** | [增功能规范](./00-overview/add-feature-sop.md) ← **执行 SOP + 需求模板** |
 | **跟用户路径走一遍** | [程序主流程总览](./00-overview/main-flows.md) → [flows](./02-features/flows/README.md) |
 | **按功能域找代码入口** | [主要功能模块说明](./00-overview/main-feature-modules.md) |
 | **找某个 Gradle 模块** | [模块文档索引](./01-modules/README.md) / [模块地图](./00-overview/module-map.md) |
@@ -43,8 +44,9 @@
 1. **一文一职责**：鸟瞰 / 模块 / 流程 / 方法 分开；重复内容改成链接，不复制大段。
 2. **以代码为准**：冲突时改文档，不改代码仓（除非另有开发任务）。
 3. **新增流程**：先在 [main-flows](./00-overview/main-flows.md) 横切表加一行 → 再写 `flows/*` → 更新 [flows/README](./02-features/flows/README.md)。
-4. **方法文**（分层 / 落类）写可套用原则；产品现状写在 architecture / feature-modules。
+4. **方法文**（分层 / 落类 / **增功能规范**）写可套用原则与执行步骤；产品现状写在 architecture / feature-modules。
 5. 类名尽量带完整包名，方便检索。
+6. **加功能**：先按 [增功能规范](./00-overview/add-feature-sop.md)；需求用文内模板；实现后按规范回写 flows/模块文。
 
 ## Git
 
