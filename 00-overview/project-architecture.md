@@ -10,6 +10,7 @@ AG6.0 是司南农业导航 Android 应用（多 flavor：sinognss_dev / beta / 
 - GNSS 差分（NTRIP / 电台 / 千寻等）
 - 设备连接（板卡 / Hub / 外置电台）
 - ISOBUS（VT / TC / 区段 / 处方图）
+- 上云（司南云保活/同步/下发、大田补贴、罗网、文件分享）
 - 系统设置、升级、远程协助等
 
 ## 2. 分层结构
@@ -22,8 +23,9 @@ AG6.0 是司南农业导航 Android 应用（多 flavor：sinognss_dev / beta / 
 │  home / work / device / setting / common / isobus         │
 ├─────────────────────────────────────────────────────────┤
 │  core-*                      领域服务与编排               │
-│  app / work / work-map / device / gnss / map / ...        │
+│  app / work / work-map / device / gnss / cloud / ...      │
 ├─────────────────────────────────────────────────────────┤
+│  cloud-*                     云协议 SDK / HTTP / 文件分享 │
 │  device-* / communication-*  设备与通讯                   │
 ├─────────────────────────────────────────────────────────┤
 │  db-*                        数据持久化（Main/User/Track） │
@@ -66,6 +68,8 @@ app → component → core → device / db / common
 
 ## 5. 典型业务链路（示意）
 
+端到端四段流程（冷启动 → Home 运行时 → 作业准备 → 采点/驾驶）见 **[程序主流程总览](./main-flows.md)**；详细状态机见 [02-features/flows](../02-features/flows/README.md)。
+
 ### 选田 → 选线 → 开车
 
 ```text
@@ -76,6 +80,8 @@ component-work 选线 UI
     → PilotService + WorkAlgorithmCenter
     → WorkMapDisplayController / WorkMapRenderService 刷新地图
 ```
+
+详见 [作业主流程](../02-features/flows/work-main-flow.md)。
 
 ### 差分定位
 
@@ -94,6 +100,18 @@ component-device RTK UI
     → 对应 *PageLoader 创建 Fragment/Activity
 ```
 
+### 上云
+
+```text
+MainService
+    → SinoCloudManager / DtCloudManager / LuoWangCloudManager.install
+    → CloudService.start（6s 周期）
+    → libcloud / libdtcloud 协议 + Farm HTTP
+    → CloudDataIssueListener → sino/issue 写库
+```
+
+详见 [上云流程](../02-features/flows/cloud-flow.md)。
+
 ## 6. 与旧代码关系
 
 - `app` 模块仍有部分遗留代码（如 `com.sinognss.sf.main.WorkService`），**不要**与 `com.sinognss.ag.core.work.service.WorkService` 混淆。
@@ -104,3 +122,4 @@ component-device RTK UI
 - [模块地图](./module-map.md)
 - [运行时启动链路](./runtime-boot.md)
 - [WorkService 功能说明](../02-features/work-service.md)
+- [上云流程](../02-features/flows/cloud-flow.md)

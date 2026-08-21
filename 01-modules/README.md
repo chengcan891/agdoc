@@ -17,7 +17,19 @@
 | [core-isobus-data](./core/core-isobus-data.md) | `:core:core-isobus-data` | ISOBUS/ISOXML 数据 |
 | [core-camera](./core/core-camera.md) | `:core:core-camera` | 车载摄像头 |
 | [core-remote-control](./core/core-remote-control.md) | `:core:core-remote-control` | 远程协助 |
+| [core-cloud](./core/core-cloud.md) | `:core:core-cloud` | 上云编排（司南/大田/罗网/Farm HTTP） |
 | [core-unit](./core/core-unit.md) | `:core:unit` | 未落地占位说明 |
+
+## cloud
+
+见 [cloud/README](./cloud/README.md)
+
+| 文档 | 模块 | 一句话 |
+|------|------|--------|
+| [libcloud](./cloud/libcloud.md) | `:cloud:libcloud` | 司南云 TCP SDK |
+| [libdtcloud](./cloud/libdtcloud.md) | `:cloud:libdtcloud` | 大田补贴 TCP SDK |
+| [sino-cloud](./cloud/sino-cloud.md) | `:cloud:sino-cloud` | 司南 HTTP 云 |
+| [file-share](./cloud/file-share.md) | `:cloud:file-share` | 云文件分享 |
 
 ## component
 

@@ -16,7 +16,7 @@
 | `CommonDeviceService` | 总门面 |
 | `DeviceConnector` | 连接初始化 |
 | `DeviceGnssManager` | 按 AGType 选择板卡 Wrapper |
-| `DeviceProfile` | 消费 profile Feature |
+| `DeviceProfile` | 消费 profile Feature（拉取与使用见 [能力清单](../../02-features/capability-and-device-feature.md)） |
 | `DeviceHubCmdServiceImpl` / `DeviceHub501CmdServiceImpl` | Hub 指令 |
 | `DeviceMessageCenter` | 设备消息 |
 | `ExternalRadioDeviceManager` | 外置电台管理 |

@@ -13,7 +13,7 @@
 
 | 类 | 作用 |
 |----|------|
-| `AppContext` | 运行时服务总入口 |
+| `AppContext` | 运行时服务总入口（含 `initAppFlavorService`） |
 | `AppUnitService` | 长度/面积/速度等单位 |
 | `RegisterService` | 注册与激活 |
 | `UpdateManager` | 应用升级 |
@@ -47,3 +47,4 @@ AppContext
 
 - UI/组件优先通过 `AppContext` 取运行时服务，避免各处 new。
 - 语言切换必须 ViewBinding 动态刷新，禁止重启 Activity。
+- 渠道能力开关见 [AppCapability 使用清单](../../02-features/capability-and-device-feature.md)。

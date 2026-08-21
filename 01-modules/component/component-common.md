@@ -32,3 +32,4 @@
 
 - 其他 component 的通用跳转/文件能力优先复用本模块，避免复制一套浏览器。
 - 导入导出执行器常与 `core-app` 的 Executor 配合。
+- 云文件分享底层走 `cloud:file-share`（依赖 `sino-cloud`）；TCP 业务上云见 [core-cloud](../core/core-cloud.md) / [cloud-flow](../../02-features/flows/cloud-flow.md)。

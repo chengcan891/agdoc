@@ -21,6 +21,8 @@ api → `device-radio-data`
 
 描述「设备能做什么」：板卡类型、电台/电机/陀螺/天线等能力、组件版本类型。
 
+逐项谁在读、不支持怎么处理，见 [能力与 Feature 使用清单](../../02-features/capability-and-device-feature.md)；加载时序见 [capability-feature-flow](../../02-features/flows/capability-feature-flow.md)。
+
 ## 开发注意
 
 - 不碰通讯实现；能力判断用本模块，通讯走 board/radio-external。

@@ -7,7 +7,8 @@
 | 层 | 模块 | 文档 |
 |----|------|------|
 | UI | component-home / work / device / setting / common / isobus | [component](../01-modules/component/) |
-| 领域 | page-route / global-data / app / work / work-map / device / gnss / map / isobus-data / camera / remote-control | [core](../01-modules/core/) |
+| 领域 | page-route / global-data / app / work / work-map / device / gnss / map / isobus-data / camera / remote-control / **cloud** | [core](../01-modules/core/) |
+| 云协议 | libcloud / libdtcloud / sino-cloud / file-share | [cloud](../01-modules/cloud/) |
 | 设备 | device-common / board / borad-ag502 / profile / radio-* | [device](../01-modules/device/) |
 | 数据 | db-manager / base / main / track / user | [db](../01-modules/db/) |
 
@@ -23,13 +24,30 @@ core-global-data
     ├── core-work-map ←── core-camera
     ├── core-remote-control
     ├── core-work ←── global-data, isobus-data, device, work-map
+    ├── core-cloud ←── work, gnss, app, device-common, libcloud, libdtcloud
     └── core-app  ←── work, device, gnss, map (api)
 
 core-isobus-data、core-map：相对独立（不依赖其他 core）
 :core:unit：settings 有 include，源码目录未落地（单位能力在 core-app + common-unit）
 ```
 
-## 3. Device 关系（简化）
+## 3. Cloud 关系（简化）
+
+```text
+MainService
+  └── core-cloud（CloudService 6s 调度）
+        ├── SinoCloudManager ──→ cloud:libcloud（TCP）
+        ├── DtCloudManager   ──→ cloud:libdtcloud（TCP）+ Farm HTTP
+        ├── LuoWangCloudManager ──→ Diff LuoWangClient
+        └── sino/issue/*（云端下发写库）
+
+文件分享（独立于 6s 周期）：
+component-common UI ──→ cloud:file-share ──→ cloud:sino-cloud（HTTP）
+```
+
+详见 [cloud 模块索引](../01-modules/cloud/README.md)、[上云流程](../02-features/flows/cloud-flow.md)。
+
+## 4. Device 关系（简化）
 
 ```text
 device-common（门面）
@@ -39,7 +57,7 @@ device-common（门面）
   └── device-radio-external ──→ device-radio-data
 ```
 
-## 4. DB 关系（简化）
+## 5. DB 关系（简化）
 
 ```text
 业务 → DBServiceManager
@@ -49,7 +67,7 @@ device-common（门面）
 契约均定义在 db-base
 ```
 
-## 5. Component 与路由
+## 6. Component 与路由
 
 各 `component-*` 通过 `*PageLoader` + AutoService 注册到 `page-route`。
 
@@ -62,14 +80,13 @@ device-common（门面）
 | common | CommonPageLoader | 文件/云交换、通用容器 |
 | isobus | IsobusPageLoader | VT/TC/GEO/SC UI |
 
-## 6. 本目录未展开但常见的周边模块
+## 7. 本目录未展开但常见的周边模块
 
 | 模块群 | 说明 |
 |--------|------|
 | `communication-*` | 串口/通讯基础 |
 | `common-*` | ViewBinding 基类、资源、工具、单位、ISOXML 等 |
-| `lib*` / `opfmaps` / `libagmap` | 算法、地图、协议、云等封装 |
-| `cloud:*` | 云文件分享 / 司南云 |
-| `app` | 产品入口与部分遗留逻辑 |
+| `lib*` / `opfmaps` / `libagmap` | 算法、地图、协议等封装 |
+| `app` | 产品入口与部分遗留逻辑（含 `SinoCloudHostImpl` / `DtCloudHostImpl`） |
 
-后续如需可按同样模板追加。
+云模块已展开：[01-modules/cloud](../01-modules/cloud/README.md)。

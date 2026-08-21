@@ -32,6 +32,12 @@
 6. 引导、语言、用户协议  
 7. 相机 / 远程协助 / 模拟模式相关 UI  
 
+## 相关流程文档
+
+- [主界面运行时初始化](../../02-features/flows/home-runtime-init-flow.md)
+- [启动流程](../../02-features/flows/launch-flow.md)（进入 Home 之前）
+- [作业主流程](../../02-features/flows/work-main-flow.md)
+
 ## 开发注意
 
 - 多数业务页经路由打开；主壳是少数 Manifest Activity 之一。

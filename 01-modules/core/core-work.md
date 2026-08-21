@@ -42,9 +42,11 @@
 | `map` | 对接 work-map 的显示控制 |
 | `vehicle` | 车辆农具参数 |
 
-## 相关功能文档
+## 相关功能 / 流程文档
 
 - [WorkService](../../02-features/work-service.md)
+- [作业主流程](../../02-features/flows/work-main-flow.md)
+- [程序主流程总览](../../00-overview/main-flows.md)
 
 ## 开发注意
 
