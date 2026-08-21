@@ -1,6 +1,7 @@
 # 模块地图
 
-> 依据 `settings.gradle` 与源码现状整理。标记「主要」表示本目录已展开文档。
+> **速查**：谁依赖谁（依据 `settings.gradle`）。详细职责见 [01-modules](../01-modules/README.md)；  
+> 分层原则见 [分层方法](./layering-method.md)；现状叙述见 [项目架构](./project-architecture.md)。
 
 ## 1. 分层一览
 

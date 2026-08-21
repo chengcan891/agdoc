@@ -1,51 +1,36 @@
 # 功能文档索引
 
-按业务能力拆分，一文一功能。模块边界见 [01-modules](../01-modules/README.md)。  
-**端到端与横切流程**见 [flows/README](./flows/README.md)；鸟瞰见 [程序主流程总览](../00-overview/main-flows.md)。
+> **业务怎么跑**：流程详文在 [flows/](./flows/README.md)；模块边界在 [01-modules](../01-modules/README.md)。  
+> 鸟瞰请先看 [主流程总览](../00-overview/main-flows.md)，按域找入口看 [主要功能模块](../00-overview/main-feature-modules.md)。
 
-## 业务流程（推荐阅读顺序）
+## 两类文档
 
-### 主路径
+| 类型 | 放哪 | 写什么 |
+|------|------|--------|
+| **流程** | `flows/*` | 入口 → 步骤 → 状态/分支 → 失败 → 文件索引（可附 Mermaid） |
+| **专文** | 本目录根下 | 跨多流程的 API / 逐项清单（不宜塞进单一 flow） |
 
-| 顺序 | 文档 | 说明 |
-|------|------|------|
-| 0 | [../00-overview/main-flows.md](../00-overview/main-flows.md) | 全程序四段鸟瞰 |
-| 1 | [flows/launch-flow.md](./flows/launch-flow.md) | 冷启动状态机 → Home |
-| 2 | [flows/legacy-migration-flow.md](./flows/legacy-migration-flow.md) | AG501Pro 旧数据迁移 |
-| 3 | [flows/factory-mode-flow.md](./flows/factory-mode-flow.md) | 工厂模式存储切换 |
-| 4 | [flows/home-runtime-init-flow.md](./flows/home-runtime-init-flow.md) | Home 五阶段运行时 |
-| 5 | [flows/work-main-flow.md](./flows/work-main-flow.md) | 选对象 / 采点 / 自动驾驶 |
+完整流程列表**只维护一份**：[flows/README.md](./flows/README.md)（主路径顺序 + 横切表）。
 
-### 横切子系统
+## 功能专文
 
-| 文档 | 说明 |
+| 文档 | 说明 | 配套流程 |
+|------|------|----------|
+| [work-service.md](./work-service.md) | WorkService API、状态、协作结构 | [work-main-flow](./flows/work-main-flow.md) |
+| [capability-and-device-feature.md](./capability-and-device-feature.md) | 每项 AppCapability / DeviceFeature **谁在用** | [capability-feature-flow](./flows/capability-feature-flow.md)（**怎么加载**） |
+
+能力相关两文分工：flow = 写入/拉取时序；专文 = 使用表与不支持处理。不要合成一篇。
+
+## 建议后续可再拆
+
+| 主题 | 说明 |
 |------|------|
-| [flows/device-connect-flow.md](./flows/device-connect-flow.md) | 设备连接与消息中心 |
-| [flows/diff-rtk-flow.md](./flows/diff-rtk-flow.md) | 差分 RTK |
-| [flows/vehicle-param-flow.md](./flows/vehicle-param-flow.md) | 车辆农具参数 |
-| [flows/db-track-switch-flow.md](./flows/db-track-switch-flow.md) | 三库与 Track 切换 |
-| [flows/work-track-flow.md](./flows/work-track-flow.md) | 作业轨迹录制 |
-| [flows/work-map-render-flow.md](./flows/work-map-render-flow.md) | 作业地图渲染 |
-| [flows/isobus-tc-flow.md](./flows/isobus-tc-flow.md) | ISOBUS VT/TC |
-| [flows/page-route-flow.md](./flows/page-route-flow.md) | 页面路由 |
-| [flows/language-theme-flow.md](./flows/language-theme-flow.md) | 语言/主题（不重启） |
-| [flows/capability-feature-flow.md](./flows/capability-feature-flow.md) | App 渠道能力与 HUB Feature 加载 |
-| [flows/cloud-flow.md](./flows/cloud-flow.md) | 上云：司南 / 大田 / 罗网 / 下发 |
+| 采点 / 驾驶线型 | 总流程已在 work-main-flow |
+| 云端下发细项 | 总流程已在 cloud-flow |
+| 远程协助 / 处方与区段 | 见 flows README「建议后续」 |
 
-完整索引：[flows/README.md](./flows/README.md)
+## 写作约定
 
-## 已完成（功能专文）
-
-| 文档 | 说明 |
-|------|------|
-| [work-service.md](./work-service.md) | 作业服务总入口：选择态、采点、驾驶、持久化 |
-| [capability-and-device-feature.md](./capability-and-device-feature.md) | AppCapability 与 HUB DeviceFeature 逐项使用、不支持处理 |
-
-## 建议后续可再拆的专文
-
-| 功能 | 说明 |
-|------|------|
-| 采点线型细节 | 各 SurveyService（总流程见 work-main-flow） |
-| 自动驾驶线型细节 | 各 PilotService / 算法 |
-| 云端下发细项 | 已有总流程 cloud-flow；可再按 issue 类型拆文 |
-| 处方图 / 区段 | ISOBUS 处方与 section |
+1. 新增流程：更新 [flows/README](./flows/README.md) + [main-flows 横切表](../00-overview/main-flows.md)，**不要**在本文再抄一长表。
+2. 「设计遗留 / 当前不可达」单独标注。
+3. 与代码不一致时，以 `ag6.0` 为准并回写。

@@ -1,22 +1,18 @@
 # 程序主流程总览
 
 > 对应代码工程：`D:\WorkSpace\git\ag6.0`  
-> 本文只做**全程序流程鸟瞰**；每个子流程的状态机、类调用链与异常分支，见 [02-features/flows](../02-features/flows/README.md)。
+> 本文 = **时间线鸟瞰**（四段 + 横切索引 + 排查）。  
+> 按功能域找层/入口类 → [主要功能模块说明](./main-feature-modules.md)；状态机细节 → [flows](../02-features/flows/README.md)。
 
-## 1. 文档怎么用
+## 1. 出口导航（精简）
 
-| 你想知道 | 去哪看 |
-|----------|--------|
-| 全程序从冷启动到作业完成怎么串起来 | 本文 |
-| Launch 状态机、欢迎页、激活、进主界面 | [启动流程](../02-features/flows/launch-flow.md) |
-| AG501Pro → AG6.0 旧数据迁移 | [旧数据迁移流程](../02-features/flows/legacy-migration-flow.md) |
-| 进入 Home 后设备/差分/驾驶会话如何就绪 | [主界面运行时初始化](../02-features/flows/home-runtime-init-flow.md) |
-| 选田 / 采点 / 自动驾驶 / 停驾 | [作业主流程](../02-features/flows/work-main-flow.md) |
-| 差分 / 设备 / 轨迹 / 地图 / ISOBUS / 路由等 | [flows 索引](../02-features/flows/README.md) |
-| App 渠道能力 / HUB Feature 谁在用 | [能力与 Feature 清单](../02-features/capability-and-device-feature.md)、[加载流程](../02-features/flows/capability-feature-flow.md) |
-| 上云（司南/大田/罗网/文件分享） | [上云流程](../02-features/flows/cloud-flow.md)、[cloud 模块](../01-modules/cloud/README.md) |
-| WorkService API 与状态机细则 | [WorkService](../02-features/work-service.md) |
-| 分层与模块边界 | [项目架构](./project-architecture.md)、[模块地图](./module-map.md) |
+| 你想… | 去哪 |
+|-------|------|
+| Launch / 迁移 / Home 运行时 / 作业细节 | [flows 索引](../02-features/flows/README.md)（按主路径 1～5） |
+| 横切：设备 / 差分 / 轨迹 / 地图 / 云 / 能力… | 同 flows 横切表；本文 §4 有一行索引 |
+| WorkService API | [work-service](../02-features/work-service.md) |
+| 能力谁在用 | [capability 清单](../02-features/capability-and-device-feature.md) |
+| 分层 / 模块 | [架构](./project-architecture.md) · [模块地图](./module-map.md) |
 
 ## 2. 端到端总览
 
@@ -100,6 +96,18 @@ IDLE → SYSTEM_INITIALIZING → (LANGUAGE?) → USER_AGREEMENT
 | 与 Launch 关系 | Launch 已完成「库 + WorkService.init + MainService」；Home 再做「面向作业 UI 的运行时补齐」 |
 | 详细文档 | [home-runtime-init-flow.md](../02-features/flows/home-runtime-init-flow.md) |
 
+**两段初始化不要混**（概念顺序）：
+
+```text
+Launch：目录/全局存储 → 语言协议型号权限 → Flavor+DB+AppContext.initRuntimeService
+        （含 WorkService.init）→ 可选迁移 → 地图+MainService → 等设备 → 欢迎页 → Home
+
+Home：  地图显示/星语 → 再等设备 → Hub 车辆安全参数 → AlgorithmCenter + Pilot 恢复 → DiffClient
+```
+
+`WorkService.init()` 会：读 `WORK_INFO` → 按 ID 恢复选中实体 → 绑 Track 库 → 通知轨迹 / `WorkInfoChangedEvent`。  
+前后台：`onAppEnteredForeground/Background` 记当前任务应用时长。
+
 ### ③ 作业准备（`component-work` + `core-work`）
 
 | 项 | 说明 |
@@ -156,17 +164,18 @@ IDLE → SYSTEM_INITIALIZING → (LANGUAGE?) → USER_AGREEMENT
 
 | 现象 | 先定位到 |
 |------|----------|
-| 卡在语言/协议/权限/型号 | ① Launch 状态机 |
-| 卡在 Loading、进不了欢迎页 | ① `DEVICE_INITIALIZING` / 设备等待 / Flavor 失败 |
-| 弹迁移后无法继续 | ① 迁移旁路恢复（`WAIT_FOR_DEVICE`） |
-| 进了 Home 但开车灰掉 / 地图空 | ② Home 运行时；③ 是否已选田块/线 |
-| 重启后选中丢失 | ③ `WorkInfo` 持久化 / `WorkService.init` |
-| 采点或驾驶互斥报错 | ④ `WorkState` |
-| 差分无数据 | 横切差分 + ② `initDiff` |
+| 卡在语言/协议/权限/型号 | ① Launch 状态机 → [launch-flow](../02-features/flows/launch-flow.md) |
+| 卡在 Loading、进不了欢迎页 | ① `DEVICE_INITIALIZING` / 设备等待 / Flavor |
+| 弹迁移后无法继续 | ① [legacy-migration-flow](../02-features/flows/legacy-migration-flow.md)（`WAIT_FOR_DEVICE`） |
+| 进 Home 但参数/差分未好、开车灰、地图空 | ② [home-runtime-init-flow](../02-features/flows/home-runtime-init-flow.md)；③ 是否已选田/线 |
+| 重启后选中丢失 | `WorkInfo` / `WorkService.init` |
+| 采点或驾驶互斥报错 | ④ `WorkState` → [work-main-flow](../02-features/flows/work-main-flow.md) |
+| 差分无数据 | ② `initDiff` + [diff-rtk-flow](../02-features/flows/diff-rtk-flow.md) |
+| 轨迹不显示 / 串库 | [db-track-switch-flow](../02-features/flows/db-track-switch-flow.md) |
+| 路由打不开页 | [page-route-flow](../02-features/flows/page-route-flow.md) |
 
 ## 7. 维护约定
 
-1. **总览保持短**：只描述段落边界与跳转关系，不复制详细状态表。
-2. **细节进 flows**：状态机、Mermaid、失败回滚写到 `02-features/flows/*`。
-3. **以代码为准**：Launch / 迁移若与本文冲突，以 `LaunchViewModel` 与迁移包当前实现回写文档。
-4. 新增横切大流程时，先在本文加一行索引，再补详细文。
+1. **总览保持短**：段落边界 + 索引；不复制完整状态表（状态表在 flows）。
+2. 新增横切流程：先在 §4 加一行 → 再写 `02-features/flows/*` → 更新 flows/README。
+3. 与代码冲突时以 `LaunchViewModel` / 对应实现为准并回写。

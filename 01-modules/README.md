@@ -1,5 +1,9 @@
 # 模块文档索引
 
+> **本文目录职责**：「代码落在哪个模块」——职责、入口、依赖边界。  
+> 用户路径 / 状态机 → [主流程](../00-overview/main-flows.md) · [flows](../02-features/flows/README.md)；  
+> 依赖速查图 → [模块地图](../00-overview/module-map.md)。
+
 按层分目录，一文一模块。
 
 ## core

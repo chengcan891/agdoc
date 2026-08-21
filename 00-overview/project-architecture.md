@@ -1,19 +1,13 @@
 # 项目架构总览
 
+> **本文职责**：AG6.0 **现状**分层、依赖、六大运行时入口、几条典型链路。  
+> 可复用原则与禁区 → [分层方法](./layering-method.md)；模块清单 → [模块地图](./module-map.md)；用户路径 → [主流程](./main-flows.md)。
+
 ## 1. 项目定位
 
-AG6.0 是司南农业导航 Android 应用（多 flavor：sinognss_dev / beta / release 等），核心能力包括：
+司南农业导航 Android 应用（多 flavor）。核心能力：作业（田/线/任务）、采点与自动驾驶、轨迹与地图、GNSS 差分、设备连接、ISOBUS、上云、设置与远程协助等。按域读代码见 [主要功能模块说明](./main-feature-modules.md)。
 
-- 作业管理（农场/田块/任务/作业线/边界）
-- 采点测绘与自动驾驶
-- 作业轨迹与地图渲染
-- GNSS 差分（NTRIP / 电台 / 千寻等）
-- 设备连接（板卡 / Hub / 外置电台）
-- ISOBUS（VT / TC / 区段 / 处方图）
-- 上云（司南云保活/同步/下发、大田补贴、罗网、文件分享）
-- 系统设置、升级、远程协助等
-
-## 2. 分层结构
+## 2. 分层结构（现状）
 
 ```text
 ┌─────────────────────────────────────────────────────────┐
@@ -34,26 +28,24 @@ AG6.0 是司南农业导航 Android 应用（多 flavor：sinognss_dev / beta / 
 └─────────────────────────────────────────────────────────┘
 ```
 
-### 分层约定
-
-| 层 | 职责 | 禁止 |
-|----|------|------|
-| `component` | UI、交互、路由页 | 直接操作板卡底层协议细节（应走 core/device） |
-| `core` | 业务编排、状态、算法协调 | 直接绑复杂 UI |
-| `device` | 设备连接、协议、板卡/电台 | 感知具体业务页面 |
+| 层 | 职责 | 禁止（详见分层方法） |
+|----|------|----------------------|
+| `component` | UI、交互、路由页 | 直连板卡协议 / DAO |
+| `core` | 业务编排、会话、算法协调 | 绑复杂 View |
+| `device` / `cloud` | 设备与云协议适配 | 感知具体业务页 |
 | `db` | Entity/DAO/Room | 业务状态机 |
-| `common` / `lib*` | 复用工具、基础组件 | 业务耦合 |
+| `common` / `lib*` | 复用基建 | 业务耦合 |
 
 ## 3. 依赖方向（原则）
 
 ```text
-app → component → core → device / db / common
+app → component → core → device / cloud / db / common
                  ↘ page-route（SPI 反向加载 component）
 ```
 
 - **正向依赖**：上层依赖下层。
-- **路由反向**：`page-route` 通过 `IPageLoader` + AutoService 发现各 `component` 页面，避免 core 硬依赖所有 UI 模块。
-- **数据契约**：业务尽量依赖 `db-base` 接口；具体 Room 实现由 `db-manager` 装配。
+- **路由反向**：`IPageLoader` + AutoService，避免 core 硬依赖所有 UI。
+- **数据契约**：业务依赖 `db-base`；Room 由 `db-manager` 装配。
 
 ## 4. 核心运行时入口
 
@@ -119,7 +111,8 @@ MainService
 
 ## 7. 相关文档
 
-- [模块地图](./module-map.md)
-- [运行时启动链路](./runtime-boot.md)
-- [WorkService 功能说明](../02-features/work-service.md)
-- [上云流程](../02-features/flows/cloud-flow.md)
+- [总览阅读路径](./README.md)
+- [分层方法](./layering-method.md) · [落类指南](./feature-implementation-guide.md)
+- [主流程](./main-flows.md) · [主要功能模块](./main-feature-modules.md)
+- [模块地图](./module-map.md) · [01-modules](../01-modules/README.md)
+- [WorkService](../02-features/work-service.md) · [上云流程](../02-features/flows/cloud-flow.md)

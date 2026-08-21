@@ -1,19 +1,52 @@
 # AG6.0 开发文档
 
-> **独立 Git 仓库**，与 `ag6.0` 工程代码仓库分离管理。  
+> **独立 Git 仓库**（仅 Markdown），对应代码：`D:\WorkSpace\git\ag6.0`  
 > 本地路径：`D:\WorkSpace\git\ag6.0-doc_cc`  
-> 对应代码工程：`D:\WorkSpace\git\ag6.0`  
-> 可同步到金山文档，或按需导入 Markdown。
+> 文档任务**禁止**改 `ag6.0` 源码；在本目录单独 `git`。
 
-## 仓库说明
+## 先选目标（推荐入口）
 
-| 项 | 说明 |
-|----|------|
-| 本仓库 | 仅文档，独立 `git init` / commit / 历史 |
-| ag6.0 工程 | 不包含本目录；`.gitignore` 仍忽略工程内若残留的 `/doc_cc/` |
-| 版本管理 | 在本目录下执行 git 命令，勿与 ag6.0 混用 |
+| 你想… | 打开 |
+|-------|------|
+| **新人建立整体印象** | [00-overview 阅读路径](./00-overview/README.md) |
+| **跟用户路径走一遍** | [程序主流程总览](./00-overview/main-flows.md) → [flows](./02-features/flows/README.md) |
+| **按功能域找代码入口** | [主要功能模块说明](./00-overview/main-feature-modules.md) |
+| **找某个 Gradle 模块** | [模块文档索引](./01-modules/README.md) / [模块地图](./00-overview/module-map.md) |
+| **学分层 / 一功能几类** | [分层方法](./00-overview/layering-method.md) · [落类指南](./00-overview/feature-implementation-guide.md) |
+| **查能力开关 / Feature** | [使用清单](./02-features/capability-and-device-feature.md) · [加载流程](./02-features/flows/capability-feature-flow.md) |
+| **查作业门面 API** | [WorkService](./02-features/work-service.md) |
 
-常用命令：
+## 三层目录（不要混写）
+
+```text
+00-overview/     鸟瞰 + 方法 + 读代码导航（短文）
+01-modules/      「代码落在哪」— 一文一模块
+02-features/     「业务怎么跑」— 专文 + flows/ 详细流程
+```
+
+| 目录 | 写什么 | 不写什么 |
+|------|--------|----------|
+| **00** | 分层现状、依赖、四段主路径、功能域入口、可复用方法 | 完整状态机、逐 API |
+| **01** | 模块职责、依赖边界、关键类 | 跨模块长流程 |
+| **02** | 状态机、调用链、分支/遗留；专文写清单与 API | 重复抄 00 的鸟瞰 |
+
+细节一律进 `02-features/flows/`；总览只留索引行。
+
+## 子索引
+
+- [00 总览](./00-overview/README.md)
+- [01 模块](./01-modules/README.md)
+- [02 功能](./02-features/README.md) · [flows](./02-features/flows/README.md)
+
+## 维护约定（精简）
+
+1. **一文一职责**：鸟瞰 / 模块 / 流程 / 方法 分开；重复内容改成链接，不复制大段。
+2. **以代码为准**：冲突时改文档，不改代码仓（除非另有开发任务）。
+3. **新增流程**：先在 [main-flows](./00-overview/main-flows.md) 横切表加一行 → 再写 `flows/*` → 更新 [flows/README](./02-features/flows/README.md)。
+4. **方法文**（分层 / 落类）写可套用原则；产品现状写在 architecture / feature-modules。
+5. 类名尽量带完整包名，方便检索。
+
+## Git
 
 ```bat
 cd /d D:\WorkSpace\git\ag6.0-doc_cc
@@ -22,54 +55,4 @@ git add .
 git commit -m "docs: 更新说明"
 ```
 
-## 文档怎么读
-
-| 优先级 | 目录 | 适合谁 |
-|--------|------|--------|
-| 先看 | [00-overview](./00-overview/) | 新人、跨模块协作；先读 [主流程总览](./00-overview/main-flows.md) |
-| 查模块 | [01-modules](./01-modules/) | 找「代码落在哪个模块」 |
-| 查功能 / 流程 | [02-features](./02-features/) | 业务能力与 [详细流程](./02-features/flows/README.md) |
-
-## 目录索引
-
-### 00 总览
-
-- [项目架构总览](./00-overview/project-architecture.md)
-- [模块地图](./00-overview/module-map.md)
-- [程序主流程总览](./00-overview/main-flows.md) ← **流程入口，建议先看**
-- [运行时启动链路](./00-overview/runtime-boot.md)（概念摘要，细节见 flows）
-
-### 01 模块文档
-
-见 [01-modules/README](./01-modules/README.md)
-
-- **core**：page-route / global-data / app / work / work-map / device / gnss / map / isobus-data / camera / remote-control / **cloud**
-- **cloud**：libcloud / libdtcloud / sino-cloud / file-share（见 [01-modules/cloud](./01-modules/cloud/README.md)）
-- **component**：home / work / device / setting / common / isobus
-- **device**：common / board / borad-ag502 / profile / radio-data / radio-external
-- **db**：manager / base / main / track / user
-
-### 02 功能文档
-
-- [功能索引](./02-features/README.md)
-- [业务流程索引](./02-features/flows/README.md) ← **详细流程**
-  - 主路径：启动 / 迁移 / 工厂模式 / Home 运行时 / 作业
-  - 横切：设备消息 / 差分 / 车辆参数 / 三库 Track / 轨迹 / 地图 / ISOBUS / 路由 / 语言主题 / 渠道能力与 Feature / **上云**
-- [WorkService（作业服务）](./02-features/work-service.md)
-- [App 渠道能力与 HUB Feature 使用清单](./02-features/capability-and-device-feature.md)
-- [上云流程](./02-features/flows/cloud-flow.md)
-
-## 维护约定
-
-1. **总览**：分层、依赖与流程鸟瞰；过细实现放到 features/flows。
-2. **模块**：一模块一文，写职责、入口、依赖边界。
-3. **功能**：一功能一文，写状态机、关键类、调用链、文件索引。
-4. **流程**：一流程一文，放在 `02-features/flows/`，附 Mermaid 与可达性说明。
-5. 类名尽量带完整包名，方便检索。
-6. 与代码不一致时，以 `ag6.0` 代码为准，并回写本文档。
-
-## 同步到金山文档
-
-1. 打开团队文档空间。
-2. 按本目录结构建文件夹。
-3. 复制 Markdown 粘贴，或使用「导入 Markdown」。
+可同步到金山文档：按本目录建文件夹后导入 Markdown。

@@ -1,13 +1,14 @@
 # 业务流程文档索引
 
-按**用户可感知的主流程 / 横切主链路**拆分，一文一流。  
-模块边界见 [01-modules](../../01-modules/README.md)；鸟瞰见 [程序主流程总览](../../00-overview/main-flows.md)。
+> **唯一完整流程清单**（02-features/README 不再抄表）。  
+> 一文一流：入口 → 步骤 → 分支 → 失败 → 文件。鸟瞰：[main-flows](../../00-overview/main-flows.md)；模块：[01-modules](../../01-modules/README.md)。
 
 ## 端到端主路径（建议阅读顺序）
 
 | 顺序 | 文档 | 阶段 |
 |------|------|------|
-| 0 | [../../00-overview/main-flows.md](../../00-overview/main-flows.md) | 全程序鸟瞰 |
+| 0 | [main-flows](../../00-overview/main-flows.md) | 全程序鸟瞰 |
+| 0b | [main-feature-modules](../../00-overview/main-feature-modules.md) | 按域找入口（可选） |
 | 1 | [launch-flow.md](./launch-flow.md) | ① 冷启动 |
 | 2 | [legacy-migration-flow.md](./legacy-migration-flow.md) | ① 旁路：旧数据迁移 |
 | 3 | [factory-mode-flow.md](./factory-mode-flow.md) | ① 工厂存储切换 |
