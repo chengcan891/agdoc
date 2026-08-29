@@ -101,7 +101,7 @@ Activity 观察 `_initDeviceParamEvent`：失败 Toast「设备参数设置失�
 
 | 步骤 | 行为 |
 |------|------|
-| `checkVersionState` | 设备版本相关检查（含 `deviceIdError` 事件） |
+| `checkVersionState` | **不是再次查版本**；仅当 `hardwareResult.hardwareId` 为空时发 `deviceIdError`。组件/HUB 版本已在 Launch `initDeviceProfile`（main-flows **T4b**）拉取 |
 | `WorkAlgorithmCenter.init` | 算法中心 |
 | `initWork` | 见下 |
 

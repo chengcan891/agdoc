@@ -31,15 +31,23 @@ flowchart TD
 
     IO --> C1["CommonDeviceService.initDeviceConnect(agType)"]
     C1 -->|失败| F["isDeviceInitialized=false<br/>return false"]
-    C1 -->|成功| C2["initDeviceProfile(agType)"]
+    C1 -->|成功| C2["initDeviceProfile(agType)<br/>getAgHardwareId + Features + ComponentVersions<br/>HubVersionCheck.init"]
     C2 --> C3["deviceGnssManager.setGnssInfo"]
     C3 --> C4["initMessageService<br/>创建 DeviceMessageCenter"]
-    C4 --> C5{"Pad 支持外置串口电台?"}
-    C5 -->|是| C6["externalRadioDeviceManager.init"]
-    C5 -->|否| C7
-    C6 --> C7["Hub setAutoPilotStop"]
-    C7 --> OK["isDeviceInitialized=true"]
+    C4 --> C5["externalRadioDeviceManager.init（异步）<br/>开电台串口 + requeryRadio"]
+    C5 --> C6["Hub setAutoPilotStop"]
+    C6 --> OK["isDeviceInitialized=true<br/>（不等待电台查完）"]
 ```
+
+要点（与 [main-flows §3](../../00-overview/main-flows.md) **T4a/T4b/T4d** 对齐）：
+
+- **连接 HUB**：`initDeviceConnect` 开串口即通讯通道，无单独 `connectHub`。  
+- **查版本**：在 `initDeviceProfile` → `loadDeviceProfile` → `getAgComponentVersions`（含 HUB）；旧协议走 `LocalProfileDeviceQuery`。  
+- **外置电台**：`initDevice` 末尾 **异步** `externalRadioDeviceManager.init()`（开电台串口 + `requeryRadio`，超时约 7s）；`isDeviceInitialized=true` **不等待**电台查完。Home `initDiff` 在差分源为外置电台时再 `awaitInitialized()`。  
+- **GNSS 板卡**：`deviceGnssManager.init` 按 AGType 选 Wrapper，不是第二套「外置板卡」冷启动连接。  
+- Home 的 `checkVersionState` **不再查版本**，只检查 hardwareId 是否为空。
+
+外设时机总表见 [main-flows §3.4](../../00-overview/main-flows.md)。
 
 Launch 侧等待：约 `20 × 500ms`。  
 Home 侧等待：约 `6 × 500ms`（仅用于决定是否下发车辆参数）。

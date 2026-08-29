@@ -166,17 +166,28 @@ onWelcomeProgressReady:
 | `NAVIGATE_TO_MAIN` | `PageRoute.navigation(..., HOME_MAIN)` 后 finish |
 | `EXIT` | 结束进程/关闭 |
 
-## 8. 激活检查（当前关闭）
+## 8. 激活检查
 
-当 `ENABLE_DEVICE_ACTIVATION = true` 时：
+> 主流程步骤号：**T4e**（设备 `isDeviceInitialized` 之后、欢迎页之前）。见 [main-flows §3](../../00-overview/main-flows.md)。
 
-1. `RegionManager.init`  
+位置：`LaunchViewModel.continueAfterModelInitialized` → `waitDeviceInitialized` 成功后 → `checkDeviceActivated()`。
+
+流程：
+
+1. 取 `deviceProfile.sn`  
 2. `DeviceActivationStatusChecker.fetchRemoteActivateInfo(sn)`  
-3. 云端 `activationStatus == 1` → 同步铭牌与到期时间 → 欢迎页  
-4. 云端失败 → 本地铭牌非空视为已激活  
-5. 未激活 → `ACTIVATION`
+3. 云端 `activationStatus == 1` → 同步铭牌与到期时间 → 视为已激活 → 欢迎页  
+4. 云端失败 / 无结果 → 本地 `SettingsSystem.getNameplate()` 非空视为已激活  
+5. 未激活 → `LaunchState.ACTIVATION`（激活页）；完成后 `onActivationCompleted` → 欢迎页  
 
-当前常量 **false**，设备就绪后直接进欢迎页。
+旁路：
+
+- `BuildConfig.DEBUG == true` 时：**不进激活页**（`activated || BuildConfig.DEBUG` 直接欢迎页）  
+- 常量 `ENABLE_DEVICE_ACTIVATION = false` **目前未被任何分支引用**（历史开关，勿当作现行门控）
+
+| 旧理解 | 当前代码 |
+|--------|----------|
+| `ENABLE_DEVICE_ACTIVATION=false` 完全跳过检查 | 仍会调用 `checkDeviceActivated`；DEBUG 包跳过激活**页** |
 
 ## 9. 失败与回退
 
@@ -206,4 +217,4 @@ onWelcomeProgressReady:
 |--------|----------|
 | 欢迎页后再 `initRunTime` | 主路径在欢迎页前已完成 Runtime；欢迎页只等首帧 |
 | 迁移检查两处（WAIT + ENTER） | **可达**仅 `WAIT_FOR_DEVICE`；`ENTER_MAIN_SCREEN` 随 `initRunTime` 不可达 |
-| 激活必经 | 默认关闭 |
+| 激活必经 | DEBUG 直接过；Release 看云端/铭牌；`ENABLE_DEVICE_ACTIVATION` 常量未使用 |
