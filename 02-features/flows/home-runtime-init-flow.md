@@ -10,6 +10,8 @@
 Launch 阶段已完成：系统目录、全局存储、DB、`WorkService.init`、`MainService`、设备基础连接等待。  
 Home 阶段再做：**面向作业 UI 的运行时初始化**。
 
+> **鸟瞰时机表**（田块加载 vs HUB 下发 vs 差分 vs 画地图）：见 [main-flows §3](../../00-overview/main-flows.md)。
+
 ## 2. 入口时序
 
 ```mermaid

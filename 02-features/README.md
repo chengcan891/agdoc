@@ -18,8 +18,10 @@
 |------|------|----------|
 | [work-service.md](./work-service.md) | WorkService API、状态、协作结构 | [work-main-flow](./flows/work-main-flow.md) |
 | [capability-and-device-feature.md](./capability-and-device-feature.md) | 每项 AppCapability / DeviceFeature **谁在用** | [capability-feature-flow](./flows/capability-feature-flow.md)（**怎么加载**） |
+| [common-device-message-service.md](./common-device-message-service.md) | 设备消息订阅 / sticky / 事件表 | [device-connect-flow](./flows/device-connect-flow.md)（**总线时序**） |
 
-能力相关两文分工：flow = 写入/拉取时序；专文 = 使用表与不支持处理。不要合成一篇。
+能力相关两文分工：flow = 写入/拉取时序；专文 = 使用表与不支持处理。不要合成一篇。  
+设备消息两文分工：flow = 串口→解码→分发；专文 = `messageService` 怎么用。
 
 ## 建议后续可再拆
 

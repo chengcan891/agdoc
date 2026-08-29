@@ -18,7 +18,8 @@
 | `DeviceGnssManager` | 按 AGType 选择板卡 Wrapper |
 | `DeviceProfile` | 消费 profile Feature（拉取与使用见 [能力清单](../../02-features/capability-and-device-feature.md)） |
 | `DeviceHubCmdServiceImpl` / `DeviceHub501CmdServiceImpl` | Hub 指令 |
-| `DeviceMessageCenter` | 设备消息 |
+| `DeviceMessageCenter` | 设备消息解码分发 |
+| `CommonDeviceMessageService` | sticky 缓存 + 业务 Listener（用法见 [专文](../../02-features/common-device-message-service.md)） |
 | `ExternalRadioDeviceManager` | 外置电台管理 |
 
 ## 依赖（device 相关）

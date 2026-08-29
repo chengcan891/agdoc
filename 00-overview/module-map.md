@@ -5,13 +5,40 @@
 
 ## 1. 分层一览
 
-| 层 | 模块 | 文档 |
-|----|------|------|
-| UI | component-home / work / device / setting / common / isobus | [component](../01-modules/component/) |
-| 领域 | page-route / global-data / app / work / work-map / device / gnss / map / isobus-data / camera / remote-control / **cloud** | [core](../01-modules/core/) |
-| 云协议 | libcloud / libdtcloud / sino-cloud / file-share | [cloud](../01-modules/cloud/) |
-| 设备 | device-common / board / borad-ag502 / profile / radio-* | [device](../01-modules/device/) |
-| 数据 | db-manager / base / main / track / user | [db](../01-modules/db/) |
+> 与 [分层方法](./layering-method.md) 的 L0～L5 **对齐**。  
+> **易混点**：`core-cloud` / `core-device` 在 **L2 领域**（编排）；`cloud-*` / `device-*` 在 **L3 能力**（协议与硬件适配）。二者不是同一层，也不是重复列出。
+
+| 抽象层 | Gradle / 目录群 | 典型模块 | 文档 |
+|--------|-----------------|----------|------|
+| **L0** 应用壳 | `app` | Application、Launch、MainService、云 Host 桥接 | （产品入口，见 [架构总览](./project-architecture.md)） |
+| **L1** 表现层 | `component-*` | home / work / device / setting / common / isobus | [component](../01-modules/component/) |
+| **L2** 领域编排 | `core-*` | page-route、global-data、**core-app**、**core-work**、work-map、**core-device**、gnss、map、isobus-data、camera、remote-control、**core-cloud** | [core](../01-modules/core/) |
+| **L3** 能力适配（并列） | `device-*`、`cloud-*`、`communication-*` 等 | **设备**：device-common / board / borad-ag502 / profile / radio-*；**云协议**：libcloud / libdtcloud / sino-cloud / file-share | [device](../01-modules/device/) · [cloud](../01-modules/cloud/) |
+| **L4** 持久化 | `db-*` | db-manager / base / main / track / user | [db](../01-modules/db/) |
+| **L5** 公共基础 | `common-*`、部分 `lib*` | base-component、common-view、common-res、common-unit、common-log… | 见 §7 |
+
+```text
+依赖方向（原则，不是严格「一层压一层」）：
+
+  L0 app
+    → L1 component ──────────────→ L5 common（控件/基类，UI 可直连）
+         → L2 core ──┬──→ L3 device | cloud | communication
+                     ├──→ L4 db
+                     └──→ L5 common
+
+  L3 ──→ L5（工具/通讯基建）     ※ 一般不依赖 L4
+  L4 ──→ L5
+  L3 ↔ L4                       ※ 默认无依赖；并列，不是上下级
+```
+
+| 关系 | 是否明确 | 说明 |
+|------|----------|------|
+| L0→L1→L2 | 明确 | 主调用链 |
+| L2→L3、L2→L4 | 明确 | 领域分别编排「外部世界」与「落库」 |
+| L3 与 L4 | **并列** | 都挂在 L2 下；**不是** L3→L4→L5 一条链 |
+| 各层→L5 | 明确 | L5 是地基，谁都可以用；L5 不依赖上层 |
+| L1→L5 | 允许 | UI 直接用 `common-view` 等，不必经 core |
+| L3→L4 | **原则上禁止** | 板卡/云协议不应感知 Room；落库由 L2 编排 |
 
 ## 2. Core 依赖关系（简化）
 

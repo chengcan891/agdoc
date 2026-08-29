@@ -19,7 +19,10 @@
 
 | 文档 | 说明 |
 |------|------|
-| [device-connect-flow.md](./device-connect-flow.md) | MainService / 设备初始化 / 消息中心 |
+| 文档 | 说明 |
+|------|------|
+| [device-connect-flow.md](./device-connect-flow.md) | MainService / 设备初始化 / 消息中心总线 |
+| [../common-device-message-service.md](../common-device-message-service.md) | **CommonDeviceMessageService** 订阅/缓存/事件表 |
 | [diff-rtk-flow.md](./diff-rtk-flow.md) | 差分源启停切换与写板卡 |
 | [vehicle-param-flow.md](./vehicle-param-flow.md) | 车辆农具恢复、切换与 Hub 下发 |
 | [db-track-switch-flow.md](./db-track-switch-flow.md) | Main/User/Track 三库与换田 |
@@ -37,6 +40,7 @@
 |------|------|
 | [../work-service.md](../work-service.md) | WorkService API、状态、协作结构 |
 | [../capability-and-device-feature.md](../capability-and-device-feature.md) | 每项 AppCapability / DeviceFeature 谁在用 |
+| [../common-device-message-service.md](../common-device-message-service.md) | 设备消息订阅 / sticky / 事件表 |
 | [../../01-modules/cloud/README.md](../../01-modules/cloud/README.md) | cloud 协议层模块索引 |
 | [../../01-modules/core/core-cloud.md](../../01-modules/core/core-cloud.md) | 上云编排模块 |
 

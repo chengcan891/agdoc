@@ -64,6 +64,22 @@ flowchart LR
 - sticky：后注册者可拿到最近一条同类消息  
 - Hub 回包在 `CommonHubCmdSender.isSendingMessage` 时可能被忽略，防止误触发自动驾驶状态
 
+**业务如何订阅 / 取缓存 / 事件表 / 消费者清单**：见专文  
+→ [CommonDeviceMessageService 用法](../common-device-message-service.md)
+
+### 4.1 用法摘要（细节见专文）
+
+```text
+入口：CommonDeviceService.instance.messageService
+
+订阅：addMessageListener(event, sticky=true) { ... }
+注销：removeMessageListener(event, listener)
+缓存：getMessage<T>(event) / getMessage(event, default)
+```
+
+初始化：`CoreDeviceManagerService.initDevice` → `CommonDeviceService.initMessageService()` → `messageService.init()`。  
+高频事件：`MESSAGE_NMEA`、`MESSAGE_GPGGA_STANDARD`、`MESSAGE_EQUIPMENT`、`MESSAGE_AG_DEVICE_EVENT_STATUS`。
+
 ## 5. 与业务的交界
 
 | 业务 | 依赖的设备能力 |
@@ -100,6 +116,8 @@ flowchart LR
 | `core/core-device/.../CoreDeviceManagerService.kt` | 编排 |
 | `device/device-common/.../CommonDeviceService.kt` | 设备门面 |
 | `device/device-common/.../message/DeviceMessageCenter.kt` | 解码分发 |
-| `device/device-common/.../message/CommonDeviceMessageService.kt` | 消息服务 |
+| `device/device-common/.../message/CommonDeviceMessageService.kt` | 消息服务（用法专文见下） |
 | `app/.../launch/LaunchViewModel.kt` | `waitDeviceInitialized` |
 | `component-home/.../HomeRunTimeInitViewModel.kt` | Home 侧等待 |
+
+**专文**：[CommonDeviceMessageService 用法](../common-device-message-service.md) — API、sticky、事件表、消费者、排查。
