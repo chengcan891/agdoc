@@ -16,8 +16,9 @@
 | `CommonDeviceService` | 总门面 |
 | `DeviceConnector` | 连接初始化 |
 | `DeviceGnssManager` | 按 AGType 选择板卡 Wrapper |
-| `DeviceProfile` | 消费 profile Feature（拉取与使用见 [能力清单](../../02-features/capability-and-device-feature.md)） |
-| `DeviceHubCmdServiceImpl` / `DeviceHub501CmdServiceImpl` | Hub 指令 |
+| `DeviceProfile` | 拉取并缓存 Hub 特性（见 [三套特性清单](../../02-features/capability-and-device-feature.md)） |
+| `HubCapabilityManager` | 按 Hub 版本切换命令服务，并查询设备报文特性 |
+| `DeviceHubCmdServiceImpl` / `Impl6002` / `Impl6010` | Hub 指令；6002 起支持 6071 报文特性查询 |
 | `DeviceMessageCenter` | 设备消息解码分发 |
 | `CommonDeviceMessageService` | sticky 缓存 + 业务 Listener（用法见 [专文](../../02-features/common-device-message-service.md)） |
 | `ExternalRadioDeviceManager` | 外置电台管理 |

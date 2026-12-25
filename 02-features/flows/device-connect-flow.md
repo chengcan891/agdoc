@@ -42,7 +42,7 @@ flowchart TD
 要点（与 [main-flows §3](../../00-overview/main-flows.md) **T4a/T4b/T4d** 对齐）：
 
 - **连接 HUB**：`initDeviceConnect` 开串口即通讯通道，无单独 `connectHub`。  
-- **查版本**：在 `initDeviceProfile` → `loadDeviceProfile` → `getAgComponentVersions`（含 HUB）；旧协议走 `LocalProfileDeviceQuery`。  
+- **查特性与版本**：`DeviceProfile.init` 在拿到硬件码后拉 Hub 特性 `6011/6010` 和组件版本；随后按 Hub 版本查询报文特性 `6071/6070`。无硬件码时当前不再本地拼 Feature。三套开关见 [capability-feature-flow](./capability-feature-flow.md)。  
 - **外置电台**：`initDevice` 末尾 **异步** `externalRadioDeviceManager.init()`（开电台串口 + `requeryRadio`，超时约 7s）；`isDeviceInitialized=true` **不等待**电台查完。Home `initDiff` 在差分源为外置电台时再 `awaitInitialized()`。  
 - **GNSS 板卡**：`deviceGnssManager.init` 按 AGType 选 Wrapper，不是第二套「外置板卡」冷启动连接。  
 - Home 的 `checkVersionState` **不再查版本**，只检查 hardwareId 是否为空。

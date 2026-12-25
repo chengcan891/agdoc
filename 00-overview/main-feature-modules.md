@@ -53,7 +53,7 @@
 | 9 | ISOBUS | 复杂 | `component-isobus` | ISOBUS Loader / TC 控制器 | isobus-data |
 | 10 | 上云 | 复杂 | common / home | `CloudService` + *CloudManager | libcloud / HTTP |
 | 11 | 页面路由 | 中等 | 各 PageLoader | `PageRoute` | — |
-| 12 | 渠道能力 / HUB Feature | 中等 | 多处门控 | `AppFlavorService` / `DeviceProfile` | Flavor SPI / Hub |
+| 12 | 软件特性 / Hub 特性 / 报文特性 | 中等 | 多处门控 | `AppFlavorService` / `DeviceProfile` / `HubCapabilityManager` | Flavor SPI / Hub 6010 / Hub 6070 |
 | 13 | 设置 / 语言主题 | 简单～中等 | `component-setting` | 全局设置门面 | DataStore 等 |
 | 14 | 远程协助 / 相机 | 中等 | setting / home | `core-remote-control` / `core-camera` | 对应 SDK |
 
@@ -201,7 +201,7 @@
 **不合理 / 遗留**
 
 - 模块名 `device-borad-ag502` 拼写历史错误，搜索时注意。
-- `DeviceFeature` 大量项「仅存储 / 仅调试展示」，业务未消费（见能力文档）；读 Feature 枚举不要假设每个都有业务分支。
+- Hub 特性仍有若干项只在诊断页展示（见 [三套特性清单](../02-features/capability-and-device-feature.md)）；读 Feature 枚举不要假设每个都有业务分支。软件功能开关看 `AppCapability`，Hub 命令是否可发看 `HubCapability`。
 
 ---
 
@@ -219,7 +219,7 @@
 
 **不合理 / 遗留**
 
-- `AppCapability.DIFF` 可被演示/模拟 **运行时改写**；静态能力表不足以判断当前是否启差分。
+- 罗网是否可用看运行期软件特性 `AppCapability.LUO_WANG`，不是只看渠道默认值。  
 - 罗网同时出现在「差分/一键固定」与「上云」文档中，读代码时分清 **差分通道** vs **云保活**。
 
 ---
@@ -272,7 +272,7 @@
 
 **不合理 / 遗留**
 
-- 无 ISO 能力时路由拒绝；调试/自检 Tab 也受能力影响。排查「进不去 ISO 页」先查渠道能力，再查设备。
+- 无 ISO 能力时路由拒绝；调试/自检 Tab 也受能力影响。`ISO_BUS` 要渠道允许且当前平板支持。排查「进不去 ISO 页」先查软件特性，再查平板型号。
 
 ---
 

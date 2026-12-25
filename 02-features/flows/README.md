@@ -31,7 +31,7 @@
 | [isobus-tc-flow.md](./isobus-tc-flow.md) | VT/TC 启动与作业联动 |
 | [page-route-flow.md](./page-route-flow.md) | 跨模块路由与 Home 子页 |
 | [language-theme-flow.md](./language-theme-flow.md) | 语言/主题动态刷新（不重启 Activity） |
-| [capability-feature-flow.md](./capability-feature-flow.md) | 渠道能力写入、HUB Feature 拉取、单北斗下发 |
+| [capability-feature-flow.md](./capability-feature-flow.md) | 软件特性写入、Hub 特性拉取、报文特性查询、单北斗计算 |
 | [cloud-flow.md](./cloud-flow.md) | 司南/大田/罗网启动、6s 周期、云端下发 |
 
 ## 相关功能文档（非流程专文）
@@ -39,7 +39,7 @@
 | 文档 | 说明 |
 |------|------|
 | [../work-service.md](../work-service.md) | WorkService API、状态、协作结构 |
-| [../capability-and-device-feature.md](../capability-and-device-feature.md) | 每项 AppCapability / DeviceFeature 谁在用 |
+| [../capability-and-device-feature.md](../capability-and-device-feature.md) | 软件特性 / Hub 特性 / 报文特性谁在用 |
 | [../common-device-message-service.md](../common-device-message-service.md) | 设备消息订阅 / sticky / 事件表 |
 | [../../01-modules/cloud/README.md](../../01-modules/cloud/README.md) | cloud 协议层模块索引 |
 | [../../01-modules/core/core-cloud.md](../../01-modules/core/core-cloud.md) | 上云编排模块 |

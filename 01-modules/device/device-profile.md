@@ -21,7 +21,7 @@ api → `device-radio-data`
 
 描述「设备能做什么」：板卡类型、电台/电机/陀螺/天线等能力、组件版本类型。
 
-逐项谁在读、不支持怎么处理，见 [能力与 Feature 使用清单](../../02-features/capability-and-device-feature.md)；加载时序见 [capability-feature-flow](../../02-features/flows/capability-feature-flow.md)。
+Hub 特性逐项谁在读、和不支持怎么处理，见 [三套特性清单](../../02-features/capability-and-device-feature.md)；加载时序见 [capability-feature-flow](../../02-features/flows/capability-feature-flow.md)。`10001` 以上为 App 内部维护特性。
 
 ## 开发注意
 

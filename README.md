@@ -14,7 +14,7 @@
 | **按功能域找代码入口** | [主要功能模块说明](./00-overview/main-feature-modules.md) |
 | **找某个 Gradle 模块** | [模块文档索引](./01-modules/README.md) / [模块地图](./00-overview/module-map.md) |
 | **学分层 / 一功能几类** | [分层方法](./00-overview/layering-method.md) · [落类指南](./00-overview/feature-implementation-guide.md) |
-| **查能力开关 / Feature** | [使用清单](./02-features/capability-and-device-feature.md) · [加载流程](./02-features/flows/capability-feature-flow.md) |
+| **查软件特性 / Hub 特性 / 报文特性** | [使用清单](./02-features/capability-and-device-feature.md) · [加载流程](./02-features/flows/capability-feature-flow.md) |
 | **查作业门面 API** | [WorkService](./02-features/work-service.md) |
 
 ## 三层目录（不要混写）

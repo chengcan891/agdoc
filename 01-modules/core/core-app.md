@@ -47,4 +47,4 @@ AppContext
 
 - UI/组件优先通过 `AppContext` 取运行时服务，避免各处 new。
 - 语言切换必须 ViewBinding 动态刷新，禁止重启 Activity。
-- 渠道能力开关见 [AppCapability 使用清单](../../02-features/capability-and-device-feature.md)。
+- 软件特性由 `AppCapabilityUpdater` 在设备初始化后重算，清单见 [三套特性](../../02-features/capability-and-device-feature.md)。

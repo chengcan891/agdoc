@@ -4,6 +4,8 @@
 
 ## 推荐阅读路径
 
+按序号读；每步对应一篇文档（点开即可）：
+
 ```text
 ① 项目架构（现状分层）
     → ② 主流程（用户四段路径）
@@ -12,12 +14,20 @@
                 → ⑤ 深挖：01 模块文 或 02 flows / 专文
 ```
 
-| 场景 | 读哪些 |
-|------|--------|
-| 入职 / 跨模块协作 | ① → ② → ③ |
-| **要加功能 / 给 AI 需求** | **[增功能规范](./add-feature-sop.md)**（模板 + 步骤）→ ④ → 实现 |
-| 跟 bug「卡在启动还是作业」 | ② 排查表 → 对应 flow |
-| 新开功能落在哪一层、要几类 | ④ [分层方法](./layering-method.md) + [落类指南](./feature-implementation-guide.md) |
+| 步 | 读什么 | 文档 |
+|----|--------|------|
+| **①** | 现状分层、六大运行时入口、典型链路 | [project-architecture.md](./project-architecture.md) |
+| **②** | 冷启动→Home→作业时间线、关键事项何时发生、排查 | [main-flows.md](./main-flows.md) |
+| **③** | 按功能域找 L0～L5 落点、入口类、遗留 | [main-feature-modules.md](./main-feature-modules.md) |
+| **④** | 可复用分层原则；一功能几类 / 检查清单 | [layering-method.md](./layering-method.md) · [feature-implementation-guide.md](./feature-implementation-guide.md) |
+| **⑤** | 模块职责文；状态机 / 调用链 / 专文 | [01-modules](../01-modules/README.md) · [02-features/flows](../02-features/flows/README.md) · [02-features](../02-features/README.md) |
+
+| 场景 | 读哪些（文档已链） |
+|------|-------------------|
+| 入职 / 跨模块协作 | **①** → **②** → **③** |
+| **要加功能 / 给 AI 需求** | [增功能规范](./add-feature-sop.md) → **④** → 实现 |
+| 跟 bug「卡在启动还是作业」 | **②** [main-flows §6](./main-flows.md) → 对应 [flows](../02-features/flows/README.md) |
+| 新开功能落在哪一层、要几类 | **④** [分层方法](./layering-method.md) + [落类指南](./feature-implementation-guide.md) |
 | 只想打开某个模块源码 | [模块地图](./module-map.md) → [01-modules](../01-modules/README.md) |
 
 ## 本文档职责（避免重复）
@@ -39,6 +49,6 @@
 | 去向 | 链接 |
 |------|------|
 | 详细流程 | [02-features/flows](../02-features/flows/README.md) |
-| 功能专文 | [WorkService](../02-features/work-service.md) · [能力清单](../02-features/capability-and-device-feature.md) |
+| 功能专文 | [WorkService](../02-features/work-service.md) · [三套特性清单](../02-features/capability-and-device-feature.md) |
 | 模块文 | [01-modules](../01-modules/README.md) |
 | 仓库根索引 | [../README.md](../README.md) |
